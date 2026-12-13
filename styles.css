@@ -65,7 +65,7 @@ h1{margin-top:16px;font-weight:900}
 .lart:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 6deg,transparent 6deg 18deg);animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .mono{position:relative;font:900 82px/1 Cinzel,serif;background:linear-gradient(180deg,#fff7d6,#f5c451 55%,#a8741f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-.portrait{position:relative;width:66%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #f5c451;outline:2px solid rgba(255,231,163,.45);outline-offset:4px;box-shadow:0 0 0 6px rgba(12,14,29,.55),0 14px 40px rgba(0,0,0,.6),0 0 36px rgba(245,196,81,.45)}
+.portrait{position:relative;width:66%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #f5c451;outline:2px solid rgba(255,231,163,.45);outline-offset:4px;box-shadow:0 0 0 6px rgba(12,14,29,.55),0 14px 40px rgba(0,0,0,.6),0 0 36px rgba(245,196,81,.45)}
 .lart .gem{position:absolute;bottom:10px;right:10px;font:800 11px/1 'Barlow Condensed';letter-spacing:.14em;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.55);color:var(--gold2);border:1px solid rgba(245,196,81,.5)}
 .ltype{padding:7px 12px;font:700 12px/1 'Barlow Condensed';letter-spacing:.12em;text-transform:uppercase;color:#d8dbff;background:#141833;border-top:1px solid rgba(245,196,81,.3);border-bottom:1px solid rgba(245,196,81,.3)}
 .ltext{padding:9px 12px;font-size:12.5px;line-height:1.45;color:#dfe2f7}
