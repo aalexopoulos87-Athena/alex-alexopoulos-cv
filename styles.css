@@ -214,3 +214,24 @@ h1{margin-top:16px;font-weight:900}
 .lin{height:auto}
 .lart{flex:none;aspect-ratio:1/1}
 .lart:before{display:none}
+
+/* booster click cue */
+.packstage{position:relative;display:grid;place-items:center;padding-top:64px}
+.packstage .pack{cursor:pointer;transform-origin:50% 85%;animation:packshake 2.8s ease-in-out infinite}
+.packstage .pack:hover{animation-play-state:paused}
+@keyframes packshake{0%,72%,100%{transform:rotate(0) translateX(0)}76%{transform:rotate(-4deg) translateX(-3px)}80%{transform:rotate(4deg) translateX(3px)}84%{transform:rotate(-3deg) translateX(-2px)}88%{transform:rotate(2.5deg) translateX(2px)}92%{transform:rotate(-1.5deg) translateX(-1px)}96%{transform:rotate(.8deg)}}
+.packstage .pack.torn{animation:tear .6s forwards}
+.packcue{position:absolute;top:0;left:50%;translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;cursor:pointer;animation:cuebob 1.4s ease-in-out infinite}
+.packcue .cueword{display:inline-block;font:800 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#2a1a04;padding:8px 14px 7px;border-radius:99px;background:linear-gradient(180deg,#fff3c4,#f5c451 55%,#c9932c);border:1px solid #ffe7a3;box-shadow:0 4px 0 #7a5410,0 8px 22px rgba(245,196,81,.45)}
+.packcue .cuetap{display:none}
+.packcue .cuearrow{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid #f5c451;filter:drop-shadow(0 2px 0 #7a5410)}
+@keyframes cuebob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.packstage.opened .packcue{display:none}
+.packstage.opened .pack{animation:tear .6s forwards}
+@media (hover:none),(pointer:coarse){.packcue .cueclick{display:none}.packcue .cuetap{display:inline-block}}
+@media (prefers-reduced-motion:reduce){
+ .packstage .pack{animation:packglow 2.6s ease-in-out infinite!important}
+ .packstage .pack.torn,.packstage.opened .pack{animation:none!important}
+ .packcue{animation:none!important}
+}
+@keyframes packglow{0%,100%{box-shadow:0 20px 60px rgba(139,92,246,.45),inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 0 rgba(245,196,81,0)}50%{box-shadow:0 20px 60px rgba(139,92,246,.45),inset 0 0 0 2px rgba(255,231,163,.7),0 0 34px 8px rgba(245,196,81,.55)}}

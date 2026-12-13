@@ -10,8 +10,9 @@ if(c&&matchMedia('(hover:hover)').matches){c.addEventListener('pointermove',e=>{
 else if(c){let t=0;setInterval(()=>{t+=.04;c.style.setProperty('--hx',(50+40*Math.sin(t))+'%');c.style.setProperty('--hy',(50+40*Math.cos(t*.7))+'%')},60)}
 // booster
 const pb=document.getElementById('packbtn'),pl=document.getElementById('pulls');
-function openPack(){pb.setAttribute('aria-expanded','true');pb.classList.add('torn');setTimeout(()=>{pb.hidden=true;pl.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>pl.classList.add('open')))},st?0:550)}
-pb.addEventListener('click',openPack);if(st){pb.hidden=true;pl.hidden=false;pl.classList.add('open')}
+const ps=document.getElementById('packstage'),pc=document.getElementById('packcue');
+function openPack(){if(ps)ps.classList.add('opened');pb.setAttribute('aria-expanded','true');pb.classList.add('torn');setTimeout(()=>{pb.hidden=true;pl.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>pl.classList.add('open')))},st?0:550)}
+pb.addEventListener('click',openPack);if(pc)pc.addEventListener('click',openPack);if(st){pb.hidden=true;if(ps)ps.classList.add('opened');pl.hidden=false;pl.classList.add('open')}
 // quest progress
 const qm=document.getElementById('questmap'),qf=document.getElementById('qfill'),qt=document.getElementById('qtoken'),nodes=[...qm.querySelectorAll('.qnode')];
 function q(){const r=qm.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));const h=(r.height-12)*(st?1:p);qf.style.height=h+'px';qt.style.top=h+'px';nodes.forEach(n=>n.classList.toggle('lit',st||n.getBoundingClientRect().top<vh*.6))}
