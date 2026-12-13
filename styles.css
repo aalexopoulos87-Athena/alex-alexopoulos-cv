@@ -235,3 +235,7 @@ h1{margin-top:16px;font-weight:900}
  .packcue{animation:none!important}
 }
 @keyframes packglow{0%,100%{box-shadow:0 20px 60px rgba(139,92,246,.45),inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 0 rgba(245,196,81,0)}50%{box-shadow:0 20px 60px rgba(139,92,246,.45),inset 0 0 0 2px rgba(255,231,163,.7),0 0 34px 8px rgba(245,196,81,.55)}}
+
+/* relocation chip */
+.reloc{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0 8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.09);font:700 14px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a7f3d0;vertical-align:top}
+@media(max-width:560px){.reloc{margin-left:0}}
