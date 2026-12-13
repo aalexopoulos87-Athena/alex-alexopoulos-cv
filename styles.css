@@ -239,3 +239,5 @@ h1{margin-top:16px;font-weight:900}
 /* relocation chip */
 .reloc{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0 8px;padding:8px 14px;border-radius:99px;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.09);font:700 14px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a7f3d0;vertical-align:top}
 @media(max-width:560px){.reloc{margin-left:0}}
+
+.tn{display:block;margin:8px 0 0;font-size:14px;line-height:1.4;color:#cfd6ea}
