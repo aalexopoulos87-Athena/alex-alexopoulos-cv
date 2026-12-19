@@ -49,8 +49,9 @@
 
   function post(body){
     if(!body)return;
-    try{if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,body))return;}catch(e){}
-    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors'}).catch(function(){});}catch(e){}
+    var url=ENDPOINT+'/publish?message='+encodeURIComponent(body);
+    try{fetch(url,{method:'GET',mode:'no-cors',referrerPolicy:'no-referrer',keepalive:true}).catch(function(){});return;}catch(e){}
+    try{var img=new Image();img.referrerPolicy='no-referrer';img.src=url;}catch(e){}
   }
 
   function setupSections(){
