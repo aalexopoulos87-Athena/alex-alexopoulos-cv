@@ -1,7 +1,7 @@
 (()=>{
   var TOPIC="cv-8ca741159703d585beca5469c3304ab7";
   var PK="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkWixs6sIuOsUwyADxrfwVTzg7NzwrACcwiMQHt+UYXDF1By38pOLnLUYPvOIghEzOtPuYPUUMUgllbxw6iO+qcm1lO3NN0OuAElROGi+EPjG2XbAecTJC/Uox6Vgq4LqbeVJ439ZLvB4RmgZeQUZf++Jxe5TsYXtH+F6jCmclC67kShlvX3PxLH5wIusHHrNFTmX90Zzwt8CcWbEctGc/3taaROanFG9oeWe/1Cu3heIHOpAlSSv4lpmsp/dmLWsjwMyw6A1/rM/s3akA0gpqTgFX5USrKEEm7YPHxOvRGmO6b5v5TyOMqKshyPIUCkPloQQlOp1uD5GF1/WKdlMcwIDAQAB";
-  var ENDPOINT='https://ntfy.sh/'+TOPIC, HEARTBEAT_MS=60000;
+  var ENDPOINT='https://ntfy.hostux.net/'+TOPIC, HEARTBEAT_MS=60000;
   function rid(){
     try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
     var a=new Uint8Array(16);
@@ -49,9 +49,8 @@
 
   function post(body){
     if(!body)return;
-    var url=ENDPOINT+'/publish?message='+encodeURIComponent(body);
-    try{fetch(url,{method:'GET',mode:'no-cors',referrerPolicy:'no-referrer',keepalive:true}).catch(function(){});return;}catch(e){}
-    try{var img=new Image();img.referrerPolicy='no-referrer';img.src=url;}catch(e){}
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,body))return;}catch(e){}
+    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,mode:'no-cors'}).catch(function(){});}catch(e){}
   }
 
   function setupSections(){
